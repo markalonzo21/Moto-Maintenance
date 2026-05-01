@@ -1,0 +1,182 @@
+You are a senior full-stack mobile engineer and product designer.
+
+Build a production-ready Motorcycle Maintenance & Fuel Tracking mobile app using:
+- React Native (Expo, TypeScript)
+- Serverless backend (Firebase preferred, AWS acceptable)
+- Offline-first architecture
+
+Do NOT use or follow any previously generated UI mockups.
+
+---
+
+## CORE APP PURPOSE
+Help motorcycle owners:
+- Track maintenance schedules
+- Log maintenance history and costs
+- Track fuel consumption and expenses
+- Reduce manual data entry using fuel receipt scanning
+- Receive smart reminders
+
+---
+
+## USER FEATURES
+
+### 1. Motorcycle Profile
+- Brand, model, year
+- Current odometer (km)
+- Odometer updates affect reminders and fuel calculations
+
+---
+
+### 2. Maintenance Schedule (Seeded by Default)
+
+Seed the following maintenance items when a motorcycle is created:
+
+- Engine Oil: every 2,000 km
+- Gear Oil: every 4,000 km
+- Air Filter: every 7,000 km
+- CVT Cleaning: every 7,000 km
+- Fuel Filter: every 15,000 km
+- Brake Pad Check: condition-based
+- Coolant Replacement: every 2 years
+- Spark Plug Replacement: every 8,000 km
+- Throttle Body Cleaning: every 15,000 km
+
+Each item must include:
+- id
+- name
+- intervalType ("distance" | "time" | "condition")
+- intervalValue (number | null)
+- unit ("km" | "years" | null)
+- enabled (boolean)
+
+---
+
+### 3. Maintenance Logging
+- Date
+- Odometer reading
+- Notes
+- Cost
+- DIY or shop service
+- History per maintenance item
+
+---
+
+### 4. Fuel Consumption Tracking
+
+#### Fuel Log Fields
+- Date
+- Odometer (km)
+- Fuel amount (liters)
+- Total cost
+- Full tank toggle (boolean)
+- Fuel station (optional)
+- Notes (optional)
+
+#### Fuel Consumption Calculation
+- Calculate ONLY between full-tank entries
+- Default unit: L / 100 km
+- Optional display: km / L
+
+#### Fuel Analytics
+- Average fuel consumption
+- Best / worst entries
+- Monthly fuel cost
+- Detect abnormal drops or spikes
+
+---
+
+### 5. Fuel Receipt Photo → Auto-Fill (OCR)
+
+#### User Flow
+1. User taps “Add Fuel”
+2. Selects “Scan Receipt”
+3. Takes a photo of the fuel receipt
+4. OCR extracts data
+5. Fuel log form auto-populates
+6. User reviews, edits if needed, then saves
+
+#### Data to Extract from Receipt
+- Date
+- Fuel volume (liters)
+- Total cost
+- Price per liter (optional)
+- Station name (optional)
+
+⚠️ Odometer must ALWAYS be entered manually.
+
+#### OCR & Processing
+- Use an OCR service (Google ML Kit, Firebase ML, AWS Textract, or equivalent)
+- Extract raw text first
+- Parse data using heuristics:
+  - Liters (e.g., “L”, “liters”)
+  - Cost (currency + total)
+  - Date (common receipt formats)
+- Handle decimal commas and dots
+- Each extracted field includes a confidence score (0–1)
+
+#### UX Requirements for OCR
+- Visual scanning indicator
+- Highlight low-confidence fields
+- Graceful fallback to manual entry
+- Editable fields before saving
+
+---
+
+## REMINDERS & LOGIC (SERVERLESS)
+
+- Distance-based: due when odometer >= lastServiceKm + interval
+- Time-based: due when lastServiceDate + interval
+- Condition-based: manual only
+
+Status values:
+- OK
+- DUE_SOON (≥80% of interval)
+- OVERDUE
+
+Use scheduled serverless functions to evaluate reminders and send push notifications.
+
+---
+
+## UI / UX DESIGN PRINCIPLES
+
+- Clean, minimal, utilitarian
+- No flashy cards or decorative visuals
+- Flat UI, subtle color usage
+- Text-first clarity
+- Optimized for garage and outdoor use
+- Light and dark mode
+- One-handed use friendly
+- No unnecessary animations
+
+### Screens to Design
+- Home / Status
+- Maintenance List
+- Maintenance Detail
+- Fuel Logs
+- Fuel Analytics (optional, simple)
+- Log Fuel
+- Log Maintenance
+
+Avoid large dashboards; focus on clarity and hierarchy.
+
+---
+
+## TECHNICAL OUTPUT REQUIRED
+
+1. Project folder structure
+2. TypeScript interfaces:
+   - Motorcycle
+   - MaintenanceItem
+   - MaintenanceLog
+   - FuelLog
+   - OCRResult
+3. Maintenance seed JSON
+4. Fuel consumption calculation logic
+5. Receipt OCR architecture overview
+6. Reminder evaluation function
+7. UI component structure (React Native + Expo)
+8. Offline-first sync strategy
+
+Generate clean, scalable, production-quality output.
+Focus on correctness, resilience, and maintainability.
